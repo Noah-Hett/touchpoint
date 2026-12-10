@@ -7,6 +7,11 @@ Supporting code and data for the DESE71003 *Sensing and Internet of Things* cour
 > 🎥 **Presentation video:** [media.noahhh.com/touchpoint/touchpoint.mp4](https://media.noahhh.com/touchpoint/touchpoint.mp4) (≤ 5 min; [backup copy on GitHub](https://github.com/Noah-Hett/touchpoint/releases/download/data-hw3/touchpoint-final.mp4)). A short clip of the live locator is also in [`media/demo.mov`](media/demo.mov).
 > 📓 **Full evidence:** [`labbook/README.md`](labbook/README.md), the lab book: every test, recording, figure and design decision in order.
 
+> [!WARNING]
+> **Corrections to the presentation video.** Two statements in the video are wrong:
+> - **Cloud relay latency:** the round trip through the Cloudflare Worker is **under 100 ms** (median 57 ms over 1000 taps, lab book C1), not the figure stated in the video.
+> - **Locator method:** the final detection algorithm is **shortlist + template matching** (decision 48), **not kernel ridge regression**. Kernel ridge was tested and kept as an option, but it was less accurate (88.6 % vs 96.3 % of taps within 20 mm, T44–T45).
+
 ---
 
 ## Results at a glance
