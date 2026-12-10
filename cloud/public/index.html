@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap board</title>
+<!--
+	Remote board page (served by the Worker in cloud/, open with ?token=<VIEW_TOKEN>). Taps arrive from the
+	relay as T,seq,x,y,score,sure,src. Same look as the Bela display (projects/tap-locator-2d/sketch.js).
+	Modes: Locator (here) and the demos in demos.js. "Tap with mouse" turns clicks on the board into taps,
+	for trying the page without the board (on by default when there is no token).
+-->
+<style>
+	:root { --bg: #f2f1ee; --ink: #1a1a1a; --muted: #78766f; --faint: #b4b1aa; --red: #d9381e; --ok: #3d8b5a; }
+	* { box-sizing: border-box; }
+	html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+		font: 15px/1.35 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+	#app { position: fixed; inset: 0; display: grid; grid-template-columns: 280px 1fr; grid-template-rows: auto 1fr; }
+	#top { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px 22px; padding: 18px 24px 0; flex-wrap: wrap; }
+	#modes { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+	#modes button { all: unset; cursor: pointer; padding: 6px 0; color: var(--muted); border-bottom: 2px solid transparent; font-size: 15px; }
+	#modes button:hover { color: var(--ink); }
+	#modes button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+	#modes button:focus-visible, .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+	.btn { font: inherit; font-size: 14px; padding: 7px 12px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink);
+		border-radius: 0; cursor: pointer; }
+	.btn:hover { background: var(--ink); color: var(--bg); }
+	.btn.on { background: var(--ink); color: var(--bg); }
+	#rotate { margin-left: auto; }
+	#rotate span { font-size: 18px; line-height: 0; vertical-align: -2px; }
+	#side { display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; padding: 24px; min-width: 0; }
+	#stage { position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px 24px 24px 0; }
+	canvas { display: block; touch-action: manipulation; }
+	canvas.clickable { cursor: crosshair; }
+
+	/* status: one quiet line under the panel */
+	#status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+	#status i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); display: inline-block; }
+	#status i.on { background: var(--ok); }
+	#status i.off { background: var(--red); }
+	#fake { all: unset; cursor: pointer; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+	#fake.on { color: var(--ink); text-decoration-color: var(--ink); }
+	#status .sep { color: var(--faint); }
+
+	/* panels (Locator here, the demos in demos.js) */
+	.xy { font-size: 30px; white-space: nowrap; }
+	.xy .l { color: var(--muted); }
+	.xy .n { display: inline-block; width: 2.1em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0 0.35em 0 0.1em; }
+	.sub { font-size: 14px; color: var(--muted); margin-top: 4px; min-height: 1.35em; }
+	.sub.warn { color: var(--red); }
+	.big { font-size: 26px; font-weight: 700; }
+	.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+	.seg { display: inline-flex; }
+	.seg .btn + .btn { border-left: 0; }
+	.swatch { height: 64px; border: 1px solid var(--ink); }
+	.mini { width: 30px; height: 30px; border: 1px solid rgba(0,0,0,0.25); }
+
+	@media (max-width: 760px), (max-aspect-ratio: 5/4) {
+		#app { position: static; display: flex; flex-direction: column; }
+		#side { order: 2; }
+		#top { padding: 16px 16px 0; }
+		#stage { padding: 14px 16px 0; }
+		#side { padding: 16px 16px 24px; justify-content: flex-start; }
+		.xy { font-size: 26px; }
+	}
+</style>
+</head>
+<body>
+<div id="app">
+	<div id="top">
+		<nav id="modes" aria-label="Mode"></nav>
+		<button class="btn" id="rotate" title="Rotate the board 90° clockwise"><span>↻</span>&nbsp; Rotate</button>
+	</div>
+	<aside id="side">
+		<div id="panel"></div>
+		<div id="status"><i id="dot"></i><span id="statusText">Connecting…</span><span class="sep">·</span><button id="fake" title="Clicks on the board count as taps">Tap with mouse</button></div>
+	</aside>
+	<main id="stage"><canvas id="c" aria-label="Board"></canvas></main>
+</div>
+<script src="demos.js"></script>
+<script>
+(function () {
+	// ------------------------------------------------------------------ board
+	const BOARD = 320, A = 35, S = 250, C = 160, CELL = 62.5, PAD = 4;
+	// Hardware 3, seen from where you tap: ch 1 bottom-left, then clockwise. All four drawn the same.
+	const DISCS = [[35, 285, "1", true], [35, 35, "2", true], [285, 35, "3", true], [285, 285, "4", true]];
+	const GRID = [35, 85, 135, 185, 235, 285];
+	const COL = { bg: "#f2f1ee", ink: "#1a1a1a", muted: "#78766f", faint: "#b4b1aa", line: "#e4e2dd", tile: "#e9e7e2", red: "#d9381e", white: "#ffffff" };
+	const FADE = 0.8, FADE_MS = 10000, KEEP = 30, ROT_MS = 350, RAW_MS = 1500, DEBOUNCE_MS = 500;
+	const $ = (id) => document.getElementById(id);
+	const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+		set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+	let rot = (parseInt(store.get("tapRot", "0"), 10) || 0) % 4, rotStart = -1e9;
+	const token = new URLSearchParams(location.search).get("token") || "";
+	let fake = !token;
+	let wsUp = false, deviceOnline = false;
+	let history = [], lastUnsure = null, raw = [];
+	const lastKey = new Map();
+
+	// board mm -> view mm (rot quarter turns clockwise about the centre), and back
+	function turn(x, y, n = rot) { for (let k = 0; k < n; k++) [x, y] = [BOARD - y, x]; return [x, y]; }
+	function unturn(x, y) { return turn(x, y, (4 - rot) % 4); }
+
+	// ------------------------------------------------------------------ modes
+	const locator = {
+		id: "locator", name: "Locator",
+		draw(ctx, api) {
+			ctx.strokeStyle = COL.line; ctx.lineWidth = api.px(1);
+			for (const v of GRID) {
+				line(ctx, v, 0, v, BOARD); line(ctx, 0, v, BOARD, v);
+			}
+			drawDiscs(ctx, api, true, false);
+			const now = performance.now();
+			history.forEach((h, i) => {
+				const [x, y] = turn(h.x, h.y);
+				if (i === history.length - 1) { dot(ctx, x, y, api.px(6), COL.red); return; }
+				const t = 1 - (now - h.born) / FADE_MS;
+				if (t <= 0) return;
+				ctx.globalAlpha = (140 / 255) * Math.pow(FADE, history.length - 2 - i) * t;
+				dot(ctx, x, y, api.px(3), COL.ink);
+				ctx.globalAlpha = 1;
+			});
+		},
+		panel(el) {
+			const h = history[history.length - 1];
+			const unsure = lastUnsure && performance.now() - lastUnsure.born < 2000;
+			const show = h && !unsure;
+			el.innerHTML = `<div class="xy"><span class="l">x</span><span class="n">${show ? h.x.toFixed(0) : "–"}</span>` +
+				`<span class="l">y</span><span class="n">${show ? h.y.toFixed(0) : "–"}</span><span class="l">mm</span></div>` +
+				`<div class="sub${unsure ? " warn" : ""}">${unsure ? "not sure, tap again" : h ? "match " + h.score.toFixed(2) : "tap the board"}</div>`;
+		},
+		tap() {}
+	};
+	const MODES = [locator].concat(window.TapDemos || []);
+	let mode = MODES.find((m) => m.id === store.get("tapMode", "locator")) || locator;
+
+	// ------------------------------------------------------------------ drawing helpers (units: view mm)
+	const canvas = $("c"), ctx = canvas.getContext("2d");
+	let side = 300, k = 1;
+	function line(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+	function dot(c, x, y, r, fill) { c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fillStyle = fill; c.fill(); }
+	function rrect(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+	function rotAngle() { const t = Math.min(1, (performance.now() - rotStart) / ROT_MS); return -(1 - (1 - Math.pow(1 - t, 3))) * Math.PI / 2; }
+	function drawDiscs(c, api, labels, animate) {
+		const a = animate ? rotAngle() : 0;
+		c.save();
+		if (a) { c.translate(C, C); c.rotate(a); c.translate(-C, -C); }
+		c.font = `${api.px(11)}px -apple-system, Helvetica, Arial, sans-serif`;
+		c.textAlign = "center"; c.textBaseline = "middle";
+		for (const [x, y, name, used] of DISCS) {
+			const [px, py] = turn(x, y);
+			c.beginPath(); c.arc(px, py, 10, 0, 2 * Math.PI);
+			c.fillStyle = used ? "#f0f0f0" : COL.white; c.fill();
+			c.strokeStyle = used ? "#bebebe" : "#d7d7d7"; c.lineWidth = api.px(1); c.stroke();
+			if (labels) { c.fillStyle = used ? "#8c8c8c" : "#c8c8c8"; c.fillText(name, px, py); }
+		}
+		c.restore();
+	}
+
+	const api = {
+		A, S, C, CELL, COL, BOARD,
+		px: (n) => n / k,				// n screen pixels in mm
+		now: () => performance.now(),
+		line, dot, rrect,
+		discs: (c) => { c.save(); c.globalAlpha = 0.2; drawDiscs(c, api, false, true); c.restore(); },	// faint corner markers; they turn when Rotate is pressed
+		debounce(key) {					// false for a repeat tap on the same target within 500 ms
+			const t = performance.now(), last = lastKey.get(key);
+			lastKey.set(key, t);
+			return last === undefined || t - last > DEBOUNCE_MS;
+		},
+		refresh: () => mode.panel($("panel"), api),
+		store,
+		font: (mm, weight = 400) => `${weight} ${mm}px -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif`,
+	};
+
+	function layout() {
+		const st = $("stage"), cs = getComputedStyle(st);
+		const w = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+		const h = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+		const narrow = getComputedStyle($("app")).display === "flex";	// phone layout: board above the panel
+		side = Math.max(160, Math.floor(narrow ? w : Math.min(w, h)));
+		const dpr = window.devicePixelRatio || 1;
+		canvas.style.width = canvas.style.height = side + "px";
+		if (canvas.width !== Math.round(side * dpr)) { canvas.width = canvas.height = Math.round(side * dpr); }
+		k = side / (BOARD + 2 * PAD);
+	}
+	new ResizeObserver(layout).observe($("stage"));
+	window.addEventListener("resize", layout);
+
+	function frame() {
+		const dpr = window.devicePixelRatio || 1, now = performance.now();
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.clearRect(0, 0, side, side);
+		ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * k * PAD, dpr * k * PAD);
+		const a = mode === locator ? rotAngle() : 0;	// the Locator board turns as a whole; demos keep their layout
+		ctx.save();
+		if (a) { ctx.translate(C, C); ctx.rotate(a); ctx.translate(-C, -C); }
+		ctx.fillStyle = COL.white; ctx.fillRect(0, 0, BOARD, BOARD);
+		ctx.strokeStyle = COL.ink; ctx.lineWidth = api.px(1); ctx.strokeRect(0, 0, BOARD, BOARD);
+		if (mode !== locator) api.discs(ctx);	// demos: corner markers under the content, for orientation
+		mode.draw(ctx, api);
+		ctx.restore();
+		if (mode !== locator) {		// raw tap dots: where each tap really landed
+			raw = raw.filter((r) => now - r.born < RAW_MS);
+			for (const r of raw) {
+				ctx.globalAlpha = 1 - (now - r.born) / RAW_MS;
+				dot(ctx, r.x, r.y, api.px(3.5), COL.red);
+			}
+			ctx.globalAlpha = 1;
+		}
+		if (mode === locator && lastUnsure && now - lastUnsure.born > 2000 && !lastUnsure.cleared) { lastUnsure.cleared = true; api.refresh(); }
+		requestAnimationFrame(frame);
+	}
+
+	// ------------------------------------------------------------------ taps in
+	function onTap(t) {
+		t.born = performance.now();
+		if (t.sure) {
+			history.push(t); if (history.length > KEEP) history.shift();
+			lastUnsure = null;
+		} else lastUnsure = t;
+		if (mode === locator) { api.refresh(); return; }
+		const [vx, vy] = turn(t.x, t.y);
+		if (!t.sure || vx < A || vx > A + S || vy < A || vy > A + S) return;	// demos ignore unsure and off-area taps
+		raw.push({ x: vx, y: vy, born: t.born });
+		mode.tap(vx, vy, api);
+	}
+
+	function onLine(text) {
+		const f = text.trim().split(",");
+		if (f[0] === "O") { deviceOnline = f[1] === "1"; status(); return; }
+		if (f[0] !== "T" || f.length < 7) return;
+		onTap({ seq: +f[1], x: +f[2], y: +f[3], score: +f[4], sure: f[5] === "1", src: f[6] });
+	}
+
+	let ws = null, retry = 1000;
+	function connect() {
+		if (!token) { status(); return; }
+		const proto = location.protocol === "https:" ? "wss:" : "ws:";
+		ws = new WebSocket(`${proto}//${location.host}/view?token=${encodeURIComponent(token)}`);
+		ws.onopen = () => { retry = 1000; wsUp = true; status(); };
+		ws.onmessage = (e) => String(e.data).split("\n").forEach(onLine);
+		ws.onclose = () => { ws = null; wsUp = false; deviceOnline = false; status(); setTimeout(connect, retry); retry = Math.min(retry * 2, 15000); };
+	}
+	setInterval(() => { if (ws && ws.readyState === 1) ws.send("H"); }, 5000);	// keepalive
+
+	function status() {
+		const dot = $("dot"), txt = $("statusText");
+		if (!token) { dot.className = ""; txt.textContent = "Not connected"; }
+		else if (!wsUp) { dot.className = "off"; txt.textContent = "Reconnecting…"; }
+		else if (!deviceOnline) { dot.className = "off"; txt.textContent = "Board offline"; }
+		else { dot.className = "on"; txt.textContent = "Board online"; }
+		$("fake").className = fake ? "on" : "";
+		canvas.classList.toggle("clickable", fake);
+	}
+
+	// ------------------------------------------------------------------ controls
+	function renderModes() {
+		$("modes").innerHTML = "";
+		for (const m of MODES) {
+			const b = document.createElement("button");
+			b.textContent = m.name;
+			b.setAttribute("aria-pressed", m === mode);
+			b.onclick = () => { mode = m; store.set("tapMode", m.id); raw = []; renderModes(); if (m.enter) m.enter(api); api.refresh(); };
+			$("modes").appendChild(b);
+		}
+	}
+	$("rotate").onclick = () => { rot = (rot + 1) % 4; rotStart = performance.now(); store.set("tapRot", rot); };
+	$("fake").onclick = () => { fake = !fake; status(); };
+	canvas.addEventListener("click", (e) => {
+		if (!fake) return;
+		const r = canvas.getBoundingClientRect();
+		const vx = (e.clientX - r.left) / k - PAD, vy = (e.clientY - r.top) / k - PAD;
+		if (vx < 0 || vx > BOARD || vy < 0 || vy > BOARD) return;
+		const [x, y] = unturn(vx, vy);
+		onTap({ seq: 0, x, y, score: 1, sure: true, src: "f" });
+	});
+	// Browsers only start audio after a click or key press on the page: any click counts (drum pad).
+	document.addEventListener("pointerdown", () => { if (window.TapAudio) window.TapAudio.resume(); }, true);
+
+	layout();
+	renderModes();
+	if (mode.enter) mode.enter(api);
+	api.refresh();
+	status();
+	connect();
+	requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

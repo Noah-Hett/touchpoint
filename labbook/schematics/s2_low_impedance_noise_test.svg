@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300">
+<title>S2 Low-impedance bias for converter noise test (A0)</title>
+<style>.th{font:500 14px Helvetica,Arial,sans-serif;fill:#222}.ts{font:12px Helvetica,Arial,sans-serif;fill:#555}.w{fill:none;stroke:#222;stroke-width:1.5}.o{fill:none;stroke:#777;stroke-width:1.2;stroke-dasharray:4 3}.r{fill:#eee;stroke:#555;stroke-width:1}.pz{fill:#FAEEDA;stroke:#854F0B;stroke-width:1}.io{fill:#E1F5EE;stroke:#0F6E56;stroke-width:0.8}</style>
+<rect width="680" height="300" fill="#fff"/>
+<g class="w">
+<line x1="260" y1="60" x2="260" y2="85"/><line x1="260" y1="135" x2="260" y2="165"/><line x1="260" y1="215" x2="260" y2="240"/>
+<line x1="248" y1="240" x2="272" y2="240"/><line x1="252" y1="246" x2="268" y2="246"/><line x1="256" y1="252" x2="264" y2="252"/>
+<line x1="260" y1="150" x2="330" y2="150"/><line x1="380" y1="150" x2="488" y2="150"/>
+</g>
+<circle cx="260" cy="150" r="3.5" fill="#222"/>
+<rect class="r" x="250" y="85" width="20" height="50" rx="2"/><rect class="r" x="250" y="165" width="20" height="50" rx="2"/><rect class="r" x="330" y="140" width="50" height="20" rx="2"/>
+<rect class="io" x="490" y="130" width="140" height="40" rx="6"/>
+<text class="th" x="560" y="150" text-anchor="middle" dominant-baseline="central">Bela analog in 0</text>
+<text class="th" x="260" y="48" text-anchor="middle" dominant-baseline="central">3.3 V</text>
+<text class="ts" x="240" y="110" text-anchor="end" dominant-baseline="central">1 kΩ</text><text class="ts" x="240" y="190" text-anchor="end" dominant-baseline="central">1 kΩ</text>
+<text class="ts" x="355" y="128" text-anchor="middle" dominant-baseline="central">10 kΩ</text>
+<text class="ts" x="270" y="170" dominant-baseline="central">≈1.73 V, 500 Ω source</text>
+<text class="ts" x="20" y="285">S2 – noise test A0: no piezo; a stiff (low-impedance) bias cannot pick up interference, so what remains is converter/supply/ground noise.</text>
+</svg>

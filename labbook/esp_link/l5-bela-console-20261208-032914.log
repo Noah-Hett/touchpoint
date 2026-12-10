@@ -1,0 +1,55 @@
+pushed projects/tap-locator-2d
+make: Nothing to be done for 'Bela'.
+No process to kill
+Running /root/Bela/projects/tap-locator-2d/tap-locator-2d -p16 -C4 -B16 -N1 -G1 -M0 -H0,-6 -H1,-6 -H2,-6 -H3,-6 -H4,-6 -H5,-6 -H6,-6 -H7,-6 -I0,10 -I1,10 -I2,10 -I3,10 -I4,10 -I5,10 -I6,10 -I7,10 -X0
+tap-locator-2d: self-test match of template 0: score 1.000 at (85, 35) in 190 ms
+tap-locator-2d: wireless link on /dev/ttyACM0
+tap-locator-2d: 262 templates loaded; open http://192.168.7.2/gui
+tap   1 at   19.75 s: (173.6, 130.3) mm  match 0.309  (163 ms)  not sure
+tap   2 at   72.77 s: ( 35.0,  85.0) mm  match 0.966  (163 ms)
+tap   3 at   74.07 s: (231.1, 253.7) mm  match 0.890  (163 ms)
+tap   4 at   74.82 s: (240.6, 178.4) mm  match 0.910  (163 ms)
+tap   5 at   75.87 s: (164.5,  82.9) mm  match 0.898  (163 ms)
+tap   6 at   76.63 s: (186.1, 181.1) mm  match 0.816  (163 ms)
+tap   7 at   77.49 s: (235.0, 235.0) mm  match 0.918  (163 ms)
+tap   8 at   78.80 s: (184.7, 135.0) mm  match 0.898  (163 ms)
+tap   9 at   79.85 s: ( 35.0,  85.0) mm  match 0.908  (163 ms)
+tap  10 at   80.64 s: ( 41.7,  85.0) mm  match 0.939  (164 ms)
+tap  11 at   81.93 s: (235.6, 236.5) mm  match 0.932  (163 ms)
+tap  12 at   85.55 s: ( 42.4, 135.0) mm  match 0.938  (163 ms)
+tap  13 at   86.64 s: ( 51.2, 135.0) mm  match 0.924  (163 ms)
+tap  14 at   87.99 s: (166.6,  69.5) mm  match 0.882  (163 ms)
+tap  15 at   88.86 s: (167.9,  70.3) mm  match 0.880  (163 ms)
+tap  16 at   90.45 s: (184.0, 282.6) mm  match 0.896  (163 ms)
+tap  17 at   91.06 s: (184.5, 283.8) mm  match 0.893  (163 ms)
+tap  18 at   92.52 s: ( 63.9, 135.0) mm  match 0.916  (163 ms)
+tap  19 at   92.87 s: ( 37.4, 135.0) mm  match 0.930  (163 ms)
+tap  20 at   93.71 s: (162.8,  78.7) mm  match 0.885  (164 ms)
+tap  21 at   94.22 s: (237.0, 136.4) mm  match 0.929  (163 ms)
+tap  22 at   94.77 s: (185.1, 201.1) mm  match 0.848  (164 ms)
+tap  23 at   95.32 s: ( 79.4, 134.8) mm  match 0.885  (163 ms)
+tap  24 at   95.76 s: (200.8, 135.0) mm  match 0.813  (163 ms)
+tap  25 at   96.34 s: ( 46.6,  85.0) mm  match 0.904  (163 ms)
+tap  26 at   97.25 s: ( 38.4,  85.0) mm  match 0.940  (163 ms)
+tap  27 at   97.79 s: (190.4, 191.6) mm  match 0.828  (164 ms)
+tap  28 at   98.24 s: (185.0, 125.2) mm  match 0.880  (163 ms)
+tap  29 at   98.80 s: (121.6, 133.5) mm  match 0.872  (164 ms)
+tap  30 at   99.53 s: ( 36.2,  85.0) mm  match 0.938  (163 ms)
+tap  31 at  100.09 s: (185.8, 228.7) mm  match 0.889  (163 ms)
+tap  32 at  100.65 s: ( 90.7, 185.0) mm  match 0.909  (163 ms)
+tap  33 at  106.04 s: ( 45.0,  85.0) mm  match 0.899  (163 ms)
+tap  34 at  107.28 s: (234.1, 236.2) mm  match 0.940  (163 ms)
+tap  35 at  108.51 s: (239.5,  85.0) mm  match 0.947  (163 ms)
+tap  36 at  109.63 s: ( 43.2,  76.8) mm  match 0.939  (163 ms)
+tap  37 at  110.86 s: ( 36.3,  85.0) mm  match 0.926  (164 ms)
+tap  38 at  112.33 s: ( 85.0, 235.0) mm  match 0.956  (163 ms)
+tap  39 at  112.89 s: (185.3, 262.0) mm  match 0.900  (163 ms)
+tap  40 at  113.82 s: (233.9, 234.7) mm  match 0.912  (164 ms)
+tap  41 at  114.56 s: (233.0, 183.9) mm  match 0.909  (163 ms)
+tap  42 at  115.87 s: (237.2, 244.6) mm  match 0.900  (163 ms)
+tap  43 at  116.79 s: (236.2, 238.3) mm  match 0.915  (163 ms)
+tap  44 at  117.53 s: (235.9, 237.4) mm  match 0.910  (163 ms)
+tap  45 at  118.69 s: ( 40.7,  85.0) mm  match 0.966  (163 ms)
+tap-locator-2d: 45 taps located, 0 dropped while busy; 45 sent on the wireless link, 0 write errors
+Makefile:608: recipe for target 'run' failed
+make: *** [run] Interrupt

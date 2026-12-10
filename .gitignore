@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+build/
+recordings/*.wav
+esp/.pio/
+esp/include/secrets.h
+cloud/node_modules/
+cloud/.wrangler/
+cloud/.dev.vars

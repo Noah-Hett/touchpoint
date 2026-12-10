@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="730" viewBox="0 0 680 730">
+<title>S7: four-channel MCP6004 front end</title>
+<style>.th{font:500 14px Helvetica,Arial,sans-serif;fill:#222}.ts{font:12px Helvetica,Arial,sans-serif;fill:#555}.w{fill:none;stroke:#222;stroke-width:1.5}.r{fill:#eee;stroke:#555;stroke-width:1}.pz{fill:#FAEEDA;stroke:#854F0B;stroke-width:1}.io{fill:#E1F5EE;stroke:#0F6E56;stroke-width:0.8}.hd{font:500 15px Helvetica,Arial,sans-serif;fill:#0F6E56}</style>
+<rect width="680" height="730" fill="#fff"/>
+<text class="hd" x="20" y="20">One channel, built 4 times on one MCP6004 (gain 3.0; pins in the table)</text><g class="w"><line x1="150" y1="50" x2="150" y2="60"/><line x1="150" y1="110" x2="150" y2="190"/><line x1="150" y1="240" x2="150" y2="262"/><line x1="138" y1="262" x2="162" y2="262"/><line x1="142" y1="268" x2="158" y2="268"/><line x1="146" y1="274" x2="154" y2="274"/>
+<line x1="80" y1="150" x2="200" y2="150"/><line x1="80" y1="150" x2="80" y2="186.0"/><line x1="66" y1="186.0" x2="94" y2="186.0" stroke-width="2.5"/><line x1="66" y1="194.0" x2="94" y2="194.0" stroke-width="2.5"/><line x1="80" y1="194.0" x2="80" y2="230"/><line x1="68" y1="230" x2="92" y2="230"/><line x1="72" y1="236" x2="88" y2="236"/><line x1="76" y1="242" x2="84" y2="242"/>
+<line x1="260" y1="150" x2="330" y2="150"/><line x1="380" y1="150" x2="410" y2="150"/>
+<line x1="300" y1="150" x2="300" y2="176"/><line x1="280" y1="176" x2="320" y2="176" stroke-width="2.5"/><line x1="280" y1="194" x2="320" y2="194" stroke-width="2.5"/><line x1="300" y1="194" x2="300" y2="210"/><line x1="288" y1="210" x2="312" y2="210"/><line x1="292" y1="216" x2="308" y2="216"/><line x1="296" y1="222" x2="304" y2="222"/>
+
+
+<line x1="180" y1="150" x2="180" y2="300"/><line x1="180" y1="300" x2="290" y2="300"/><line x1="350" y1="300" x2="420" y2="300"/><line x1="480" y1="300" x2="515" y2="300"/>
+<line x1="385" y1="190" x2="410" y2="190"/><line x1="385" y1="190" x2="385" y2="300"/>
+<line x1="490" y1="170" x2="535" y2="170"/><line x1="515" y1="170" x2="515" y2="300"/><line x1="585" y1="170" x2="605" y2="170"/><line x1="605" y1="170" x2="605" y2="270"/>
+<line x1="605" y1="205" x2="645" y2="205"/><line x1="645" y1="205" x2="645" y2="214.5"/><line x1="631" y1="214.5" x2="659" y2="214.5" stroke-width="2.5"/><line x1="631" y1="222.5" x2="659" y2="222.5" stroke-width="2.5"/><line x1="645" y1="222.5" x2="645" y2="232"/><line x1="633" y1="232" x2="657" y2="232"/><line x1="637" y1="238" x2="653" y2="238"/><line x1="641" y1="244" x2="649" y2="244"/>
+<polygon points="410,130 410,210 490,170"/><line x1="450" y1="150" x2="450" y2="70"/><line x1="450" y1="80" x2="510" y2="80"/><line x1="510" y1="80" x2="510" y2="94.0"/><line x1="496" y1="94.0" x2="524" y2="94.0" stroke-width="2.5"/><line x1="496" y1="102.0" x2="524" y2="102.0" stroke-width="2.5"/><line x1="510" y1="102.0" x2="510" y2="116"/><line x1="498" y1="116" x2="522" y2="116"/><line x1="502" y1="122" x2="518" y2="122"/><line x1="506" y1="128" x2="514" y2="128"/>
+<line x1="450" y1="190" x2="450" y2="228"/><line x1="438" y1="228" x2="462" y2="228"/><line x1="442" y1="234" x2="458" y2="234"/><line x1="446" y1="240" x2="454" y2="240"/></g><circle cx="150" cy="150" r="3.5" fill="#222"/><circle cx="180" cy="150" r="3.5" fill="#222"/><circle cx="300" cy="150" r="3.5" fill="#222"/><circle cx="385" cy="300" r="3.5" fill="#222"/><circle cx="515" cy="170" r="3.5" fill="#222"/><circle cx="605" cy="205" r="3.5" fill="#222"/><circle cx="450" cy="80" r="3.5" fill="#222"/><rect class="r" x="140" y="60" width="20" height="50" rx="2"/><rect class="r" x="140" y="190" width="20" height="50" rx="2"/><rect class="r" x="200" y="140" width="60" height="20" rx="2"/><rect class="r" x="330" y="140" width="50" height="20" rx="2"/><rect class="r" x="290" y="290" width="60" height="20" rx="2"/><rect class="r" x="420" y="290" width="60" height="20" rx="2"/><rect class="r" x="535" y="160" width="50" height="20" rx="2"/><rect class="pz" x="287" y="180" width="26" height="10" rx="2"/>
+<rect class="io" x="540" y="270" width="130" height="40" rx="6"/><text class="th" x="605" y="290" text-anchor="middle" dominant-baseline="central">Bela analog in n</text>
+<text class="th" x="150" y="40" text-anchor="middle" dominant-baseline="central">3.3 V</text>
+<text class="ts" x="130" y="85" text-anchor="end" dominant-baseline="central">1 kΩ</text><text class="ts" x="130" y="215" text-anchor="end" dominant-baseline="central">1 kΩ</text>
+<text class="ts" x="140" y="134" text-anchor="end" dominant-baseline="central">Vref n</text>
+<text class="ts" x="58" y="190" text-anchor="end" dominant-baseline="central">100 nF</text>
+<text class="ts" x="230" y="128" text-anchor="middle" dominant-baseline="central">Rb 1 MΩ *</text>
+<text class="th" x="274" y="185" text-anchor="end" dominant-baseline="central">Disc n</text><text class="ts" x="274" y="167" text-anchor="end" dominant-baseline="central">red</text><text class="ts" x="274" y="203" text-anchor="end" dominant-baseline="central">black</text>
+<text class="ts" x="355" y="128" text-anchor="middle" dominant-baseline="central">Rs 100 kΩ †</text>
+<text class="ts" x="320" y="324" text-anchor="middle" dominant-baseline="central">Rg 2 kΩ</text><text class="ts" x="450" y="324" text-anchor="middle" dominant-baseline="central">Rf 5 kΩ</text>
+<text class="ts" x="560" y="148" text-anchor="middle" dominant-baseline="central">10 kΩ</text>
+<text class="ts" x="597" y="222" text-anchor="end" dominant-baseline="central">10 nF</text>
+<text class="th" x="421" y="150" text-anchor="middle" dominant-baseline="central">+</text><text class="th" x="421" y="190" text-anchor="middle" dominant-baseline="central">−</text>
+<text class="ts" x="403" y="138" text-anchor="end" dominant-baseline="central">+in</text><text class="ts" x="403" y="178" text-anchor="end" dominant-baseline="central">−in</text><text class="ts" x="500" y="158" dominant-baseline="central">out</text>
+<text class="ts" x="452" y="170" text-anchor="middle" dominant-baseline="central">MCP6004</text><text class="th" x="450" y="58" text-anchor="middle" dominant-baseline="central">3.3 V</text>
+<text class="ts" x="456" y="122" dominant-baseline="central">pin 4</text><text class="ts" x="456" y="212" dominant-baseline="central">pin 11</text>
+<text class="ts" x="530" y="96" dominant-baseline="central">100 nF</text>
+
+<text class="hd" x="20" y="360">The four channels (one MCP6004, quad, DIP-14)</text>
+<text class="th" x="20" y="386">Channel</text>
+<text class="th" x="110" y="386">Disc</text>
+<text class="th" x="190" y="386">Section</text>
+<text class="th" x="270" y="386">+in pin</text>
+<text class="th" x="350" y="386">−in pin</text>
+<text class="th" x="430" y="386">out pin</text>
+<text class="th" x="520" y="386">Bela analog in</text>
+<text class="ts" x="20" y="406">1</text>
+<text class="ts" x="110" y="406">Disc 1</text>
+<text class="ts" x="190" y="406">A</text>
+<text class="ts" x="270" y="406">3</text>
+<text class="ts" x="350" y="406">2</text>
+<text class="ts" x="430" y="406">1</text>
+<text class="ts" x="520" y="406">0</text>
+<text class="ts" x="20" y="426">2</text>
+<text class="ts" x="110" y="426">Disc 2</text>
+<text class="ts" x="190" y="426">B</text>
+<text class="ts" x="270" y="426">5</text>
+<text class="ts" x="350" y="426">6</text>
+<text class="ts" x="430" y="426">7</text>
+<text class="ts" x="520" y="426">1</text>
+<text class="ts" x="20" y="446">3</text>
+<text class="ts" x="110" y="446">Disc 3</text>
+<text class="ts" x="190" y="446">C</text>
+<text class="ts" x="270" y="446">10</text>
+<text class="ts" x="350" y="446">9</text>
+<text class="ts" x="430" y="446">8</text>
+<text class="ts" x="520" y="446">2</text>
+<text class="ts" x="20" y="466">4</text>
+<text class="ts" x="110" y="466">Disc 4</text>
+<text class="ts" x="190" y="466">D</text>
+<text class="ts" x="270" y="466">12</text>
+<text class="ts" x="350" y="466">13</text>
+<text class="ts" x="430" y="466">14</text>
+<text class="ts" x="520" y="466">3</text>
+<text class="ts" x="20" y="496">Supply: MCP6004 pin 4 = 3.3 V (Bela P9 pin 3), pin 11 = GND (P9 pin 1); 100 nF from pin 4 to pin 11 at the chip.</text>
+<text class="ts" x="20" y="513">Every channel has its own Vref divider (1 kΩ / 1 kΩ from 3.3 V, 100 nF): a shared Vref gave −16 dB crosstalk (§9).</text>
+<text class="ts" x="20" y="530">† Input protection: Rs 100 kΩ in series with + in, using the MCP6004's own input protection diodes</text>
+<text class="ts" x="20" y="547">  (only 4 × 1N4148 available, 8 needed). Datasheet DS20001733 limits input current to ±2 mA: Rs holds it</text>
+<text class="ts" x="20" y="564">  there up to ≈ 200 V from the disc. Noise of 100 kΩ (40 nV/√Hz) and offset (0.1 µV) are negligible.</text>
+<text class="ts" x="20" y="581">Gain = 1 + Rf / (Rg + 500 Ω) = 1 + 5 k / 2.5 k = 3.0 on every channel to start; set per disc in step 12b.</text>
+<text class="ts" x="20" y="598">* Rb: 1 MΩ for the new 20 mm discs (14 nF): with 100 kΩ the bias would cut below 1/(2π·100k·14n) ≈ 114 Hz,</text>
+<text class="ts" x="20" y="615">  inside the tap band; 1 MΩ moves that to ≈ 11 Hz. The MCP6004's 1 pA bias current gives only 1 µV offset.</text>
+<text class="ts" x="20" y="632">  Step 12a (old discs, swap the op-amp only) keeps 100 kΩ.</text>
+<text class="ts" x="20" y="649">Output: 10 kΩ + 10 nF low-pass (≈1.6 kHz) at each analog input, as S5. Op-amp output can't exceed 3.3 V,</text>
+<text class="ts" x="20" y="666">  so it can never go beyond the 4.096 V analog input range.</text>
+<text class="ts" x="20" y="683">MCP6004 pins (notch at the left, pin 1 bottom-left): 1 out A, 2 −A, 3 +A, 4 VDD, 5 +B, 6 −B, 7 out B,</text>
+<text class="ts" x="20" y="700">  8 out C, 9 −C, 10 +C, 11 VSS, 12 +D, 13 −D, 14 out D.</text>
+</svg>

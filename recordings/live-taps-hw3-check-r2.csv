@@ -1,0 +1,4 @@
+t_wall,t,x_mm,y_mm,confidence,flag,point,mark_x,mark_y,err_mm,lag_ms,dip_px
+1796757286.1903,1312850.2518,nan,nan,0.0,no_tip,,nan,nan,nan,nan,nan
+1796757286.5009,1312850.5624,nan,nan,0.0,no_tip,,nan,nan,nan,nan,nan
+1796757286.9259,1312850.9874,nan,nan,0.0,no_tip,,nan,nan,nan,nan,nan

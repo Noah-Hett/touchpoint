@@ -1,0 +1,24 @@
+# taplink cloud relay: the ESP32-C3 dials out to /device (WebSocket), browsers open the board page and
+# connect to /view. One Durable Object ("Room") relays between them.
+#
+#   npm install                      # wrangler, pinned in package.json
+#   npx wrangler dev                 # local test on http://localhost:8787 (secrets from .dev.vars)
+#   npx wrangler login               # your Cloudflare sign-in (once)
+#   npx wrangler secret put DEVICE_TOKEN && npx wrangler secret put VIEW_TOKEN
+#   npx wrangler deploy
+#
+# Secrets (never in git): DEVICE_TOKEN (the C3, esp/include/secrets.h), VIEW_TOKEN (viewers, ?token= in the URL).
+name = "taplink"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+[assets]
+directory = "./public"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

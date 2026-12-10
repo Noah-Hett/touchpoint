@@ -1,0 +1,8 @@
+Phantom-trigger control, 9 Dec 2026. tap-locator-2d on the Bela (board copy, started in place 18:42; restarted by
+another session 18:54:40 with new templates). Counts are the last "tap N at T s" line of the Bela console
+(screen hardcopy), read at the start and end of each 60 s wall-clock window. Nobody at the table during A and B.
+
+Window A  C3 plugged in, c3-cloud firmware running   start tap 906 (586.96 s)  end tap 921 (621.41 s)   15 in 60 s
+Window B0 C3 unplugged                                start tap 954 (685.81 s)  end tap 23 (26.94 s)      INVALID: program restarted mid-window
+Window B  C3 unplugged (repeat after the restart)     start tap 37 (40.94 s)    end tap 82 (104.73 s)     45 in 60 s
+Before A, user in the room (cloud-watch-20261209-184305.csv): seq 38 -> 747 in 452 s, 563 of 589 relayed "not sure".

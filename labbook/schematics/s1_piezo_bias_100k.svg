@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380">
+<title>S1 Piezo bias circuit into Bela analog in 0</title>
+<style>.th{font:500 14px Helvetica,Arial,sans-serif;fill:#222}.ts{font:12px Helvetica,Arial,sans-serif;fill:#555}.w{fill:none;stroke:#222;stroke-width:1.5}.o{fill:none;stroke:#777;stroke-width:1.2;stroke-dasharray:4 3}.r{fill:#eee;stroke:#555;stroke-width:1}.pz{fill:#FAEEDA;stroke:#854F0B;stroke-width:1}.io{fill:#E1F5EE;stroke:#0F6E56;stroke-width:0.8}</style>
+<rect width="680" height="380" fill="#fff"/>
+<g class="w">
+<line x1="150" y1="70" x2="440" y2="70"/><line x1="150" y1="330" x2="440" y2="330"/>
+<line x1="260" y1="70" x2="260" y2="95"/><line x1="260" y1="145" x2="260" y2="225"/><line x1="260" y1="275" x2="260" y2="330"/>
+<line x1="150" y1="195" x2="260" y2="195"/><line x1="150" y1="195" x2="150" y2="222"/><line x1="150" y1="244" x2="150" y2="330"/>
+<line x1="260" y1="195" x2="330" y2="195"/><line x1="380" y1="195" x2="488" y2="195"/>
+<line x1="300" y1="330" x2="300" y2="340"/><line x1="285" y1="340" x2="315" y2="340"/><line x1="290" y1="346" x2="310" y2="346"/><line x1="295" y1="352" x2="305" y2="352"/>
+<line x1="130" y1="222" x2="170" y2="222" stroke-width="2.5"/><line x1="130" y1="244" x2="170" y2="244" stroke-width="2.5"/>
+</g>
+<g class="o">
+<line x1="440" y1="70" x2="440" y2="132"/><line x1="440" y1="150" x2="440" y2="195"/><line x1="440" y1="195" x2="440" y2="244"/><line x1="440" y1="262" x2="440" y2="330"/>
+<polygon points="430,150 450,150 440,132"/><line x1="430" y1="132" x2="450" y2="132"/>
+<polygon points="430,262 450,262 440,244"/><line x1="430" y1="244" x2="450" y2="244"/>
+</g>
+<circle cx="260" cy="195" r="3.5" fill="#222"/><circle cx="440" cy="195" r="3.5" fill="#777"/>
+<rect class="r" x="250" y="95" width="20" height="50" rx="2"/><rect class="r" x="250" y="225" width="20" height="50" rx="2"/><rect class="r" x="330" y="185" width="50" height="20" rx="2"/>
+<rect class="pz" x="137" y="227" width="26" height="12" rx="2"/>
+<rect class="io" x="490" y="175" width="140" height="40" rx="6"/>
+<text class="th" x="560" y="195" text-anchor="middle" dominant-baseline="central">Bela analog in 0</text>
+<text class="th" x="140" y="70" text-anchor="end" dominant-baseline="central">3.3 V</text><text class="ts" x="140" y="88" text-anchor="end" dominant-baseline="central">P9 pin 3</text>
+<text class="th" x="140" y="330" text-anchor="end" dominant-baseline="central">GND</text><text class="ts" x="140" y="348" text-anchor="end" dominant-baseline="central">P9 pin 1</text>
+<text class="ts" x="278" y="114" dominant-baseline="central">R1</text><text class="ts" x="278" y="130" dominant-baseline="central">100 kΩ</text>
+<text class="ts" x="278" y="244" dominant-baseline="central">R2</text><text class="ts" x="278" y="260" dominant-baseline="central">100 kΩ</text>
+<text class="ts" x="355" y="172" text-anchor="middle" dominant-baseline="central">10 kΩ</text>
+<text class="ts" x="270" y="213" dominant-baseline="central">≈1.65 V (measured 1.725 V)</text>
+<text class="th" x="120" y="233" text-anchor="end" dominant-baseline="central">Piezo</text>
+<text class="ts" x="120" y="208" text-anchor="end" dominant-baseline="central">red / centre</text><text class="ts" x="120" y="258" text-anchor="end" dominant-baseline="central">black / rim</text>
+<text class="ts" x="456" y="112" dominant-baseline="central">D1 1N4148</text><text class="ts" x="456" y="128" dominant-baseline="central">optional, not fitted</text>
+<text class="ts" x="456" y="282" dominant-baseline="central">D2 1N4148</text><text class="ts" x="456" y="298" dominant-baseline="central">optional, not fitted</text>
+<text class="ts" x="20" y="372">S1 – passive bias (stage 2). Analog inputs read 0–4.096 V, so the bipolar piezo signal is centred on ~1.65 V.</text>
+</svg>
