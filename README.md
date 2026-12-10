@@ -125,4 +125,8 @@ Tests that run without hardware or recordings: `python3 tools/camlabel/test_caml
 
 ## Use of generative AI
 
-As the coursework guidance requires: Claude (Anthropic), through Claude Code, was used throughout this project. It helped write and debug the code in this repository, analyse recordings, generate figures and schematics, and write up the lab book. The hardware was built and every physical test was carried out by the author. Each design decision is recorded with its evidence in the lab book.
+Throughout the project I used llm harnesses, setting up claude code as a development environment for Bela programming. It was used to create device code, and write scripts to generate figures and analysis, as well as compile latex, edit video for submission and assemble electronic components in CAD.
+
+This claude connected environment was also used to keep a 'lab-book' of the project's development, recording tests and decisions as they were made.
+
+Claude llm was also used to scaffold the final report, though all text is reviewed and rewritten, though proofread by AI before submission.
