@@ -9,7 +9,7 @@ Supporting code and data for the DESE71003 *Sensing and Internet of Things* cour
 
 > [!WARNING]
 > **Corrections to the presentation video.** Two statements in the video are wrong:
-> - **Cloud relay latency:** the round trip through the Cloudflare Worker is **under 100 ms** (median 57 ms over 1000 taps, lab book C1), not the figure stated in the video.
+> - **Cloud relay latency:** the round trip through the Cloudflare Worker is **57 ms median** (over 1000 taps, lab book C1), not the figure stated in the video.
 > - **Locator method:** the final detection algorithm is **shortlist + template matching** (decision 48), **not kernel ridge regression**. Kernel ridge was tested and kept as an option, but it was less accurate (88.6 % vs 96.3 % of taps within 20 mm, T44–T45).
 
 ---
