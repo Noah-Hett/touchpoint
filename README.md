@@ -4,7 +4,7 @@
 
 Supporting code and data for the DESE71003 *Sensing and Internet of Things* coursework (Imperial College London, Design Engineering, 2026–27). Author: Noah Hett.
 
-> 🎥 **Demo video:** [`media/demo.mov`](media/demo.mov), the live locator on the board.
+> 🎥 **Presentation video:** [media.noahhh.com/touchpoint/touchpoint.mp4](https://media.noahhh.com/touchpoint/touchpoint.mp4) (≤ 5 min). A short clip of the live locator is also in [`media/demo.mov`](media/demo.mov).
 > 📓 **Full evidence:** [`labbook/README.md`](labbook/README.md), the lab book: every test, recording, figure and design decision in order.
 
 ---
@@ -53,7 +53,7 @@ flowchart LR
 | [`cloud/`](cloud) | **Cloudflare Worker** relay and the public board page with demo modes | [`cloud/src/worker.js`](cloud/src/worker.js), [`cloud/public/index.html`](cloud/public/index.html) |
 | [`tools/`](tools) | Code that runs **on a laptop** (Python/C++): camera labelling, locator reference and test tools, wireless-link receiver and tests | [`tools/README.md`](tools/README.md) |
 | [`recordings/`](recordings) | Data: camera tap labels and live-check logs (CSV), camera setups (JSON). Raw WAVs for the evidence set are in the [data-hw3 release](https://github.com/Noah-Hett/touchpoint/releases/tag/data-hw3) | [`recordings/README.md`](recordings/README.md) |
-| [`media/`](media) | Demo video | `demo.mov` |
+| [`media/`](media) | Short clip of the live locator (the full presentation video is linked at the top) | `demo.mov` |
 | `bela.sh` | Helper that pushes, builds, runs and fetches Bela projects over USB | `./bela.sh` with no arguments prints usage |
 
 ### Reading the lab book
