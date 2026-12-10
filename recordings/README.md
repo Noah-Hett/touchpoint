@@ -1,6 +1,6 @@
 # Recordings and labels
 
-Each experiment run recorded the four discs to `piezo-<YYYYMMDD>-<HHMMSS>.wav` on the Bela (`projects/piezo-recorder`): 32-bit float, 44.1 kHz, one channel per disc, analog full scale 1.0 = 4.096 V. **The WAVs are not in this repository** (about 3.5 GB for the four-disc runs alone). They are available on request, and each one is listed in lab book Appendix A. The files here are the small data that goes with them.
+Each experiment run recorded the four discs to `piezo-<YYYYMMDD>-<HHMMSS>.wav` on the Bela (`projects/piezo-recorder`): 32-bit float, 44.1 kHz, one channel per disc, analog full scale 1.0 = 4.096 V. The ten 8 Dec hardware 3 WAVs (the report's evidence set) are attached to the [data-hw3 release](https://github.com/Noah-Hett/touchpoint/releases/tag/data-hw3); download them into this folder. The rest (about 2.7 GB) are listed in lab book Appendix A and available on request. The files here are the small data that goes with them.
 
 | Files | Contents |
 |---|---|

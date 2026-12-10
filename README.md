@@ -52,7 +52,7 @@ flowchart LR
 | [`esp/`](esp) | **ESP32-C3** firmware (PlatformIO): the Wi-Fi/BLE/cloud bridge | [`esp/src/main.cpp`](esp/src/main.cpp) |
 | [`cloud/`](cloud) | **Cloudflare Worker** relay and the public board page with demo modes | [`cloud/src/worker.js`](cloud/src/worker.js), [`cloud/public/index.html`](cloud/public/index.html) |
 | [`tools/`](tools) | Code that runs **on a laptop** (Python/C++): camera labelling, locator reference and test tools, wireless-link receiver and tests | [`tools/README.md`](tools/README.md) |
-| [`recordings/`](recordings) | Data: camera tap labels and live-check logs (CSV), camera setups (JSON). The raw WAVs are not included (see below) | [`recordings/README.md`](recordings/README.md) |
+| [`recordings/`](recordings) | Data: camera tap labels and live-check logs (CSV), camera setups (JSON). Raw WAVs for the evidence set are in the [data-hw3 release](https://github.com/Noah-Hett/touchpoint/releases/tag/data-hw3) | [`recordings/README.md`](recordings/README.md) |
 | [`media/`](media) | Demo video | `demo.mov` |
 | `bela.sh` | Helper that pushes, builds, runs and fetches Bela projects over USB | `./bela.sh` with no arguments prints usage |
 
@@ -118,7 +118,7 @@ Tests that run without hardware or recordings: `python3 tools/camlabel/test_caml
 ## About the data
 
 - **Included:** all camera tap labels, live-check logs and camera setups (`recordings/`); calibration label sets (`labbook/calibration/`); wireless-link test logs (`labbook/esp_link/`); the deployed calibration templates (`projects/tap-locator-2d/*.bin`); every figure and table generated from the raw data (`labbook/figures/`, `labbook/tables.md`).
-- **Not included:** the raw four-channel WAV recordings, about 3.5 GB for the final-design runs alone (32-bit float, 44.1 kHz, up to 85 MB each). Every one is listed by name in lab book Appendix A, and they are available on request. `make_figures.py` and `locator2d_tool` read them from `recordings/`.
+- **Raw recordings:** the ten 8 Dec hardware 3 runs behind the reported accuracy (T40–T45) are attached to the [**data-hw3 release**](https://github.com/Noah-Hett/touchpoint/releases/tag/data-hw3) (800 MB, 4-channel 32-bit float WAV, 44.1 kHz). Download them into `recordings/`, where `make_figures.py` and `locator2d_tool` read them from. The other WAVs (about 2.7 GB, earlier stages and the 9–10 Dec checks) are listed by name in lab book Appendix A and are available on request.
 - No personal data is recorded. The camera footage used for labelling shows only the board and a hand, and is not published; only the derived tap coordinates are.
 
 ## Use of generative AI

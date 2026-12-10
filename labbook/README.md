@@ -2373,7 +2373,7 @@ Two-channel runs (D, X) store in0 and in1 as WAV channels 1 and 2. Times are the
 **Recalibrating the 2D locator:** record 2-minute camera-labelled free-tap runs (camera branch, `live.py --free` and `camlabel.py livelog`), then
 `clang++ -std=c++11 -O2 tools/locator2d_tool.cpp -o /tmp/l2d && /tmp/l2d build projects/tap-locator-2d/templates.bin labbook/calibration/grid-*.csv recordings/labels-piezo-*.csv` (paths comma-separated or as separate arguments), and run `./bela.sh start tap-locator-2d`. **Hardware 3 (decisions 44, 46, 47):** label CSVs with off-board labels removed are in `labbook/calibration/hw3-*.csv`; templates: `NOTCH50=1 TRIGGER_X=40 /tmp/l2d build projects/tap-locator-2d/templates.bin labbook/calibration/hw3-*.csv`; learned model: `python3 -c "import sys; sys.path.insert(0, 'labbook'); import make_figures as m; m.export_krr('projects/tap-locator-2d/krr.bin')"` (to add runs, append them to `HW3_CAL_RUNS`).
 
-The raw WAV recordings are **not in this repository** (about 3.5 GB for the four-disc runs alone); they are available on request. The camera labels, live-check logs and camera setups that go with them are in `recordings/`. The figures and numbers can only be regenerated with the WAVs.
+The raw WAV recordings are **not in the repository itself**. The ten 8 Dec hardware 3 runs (the evidence set, T40–T45) are attached to the [data-hw3 release](https://github.com/Noah-Hett/touchpoint/releases/tag/data-hw3); the rest are available on request. The camera labels, live-check logs and camera setups that go with them are in `recordings/`. The figures and numbers can only be regenerated with the WAVs.
 
 ---
 
