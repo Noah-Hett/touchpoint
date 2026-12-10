@@ -4,7 +4,7 @@
 
 Supporting code and data for the DESE71003 *Sensing and Internet of Things* coursework (Imperial College London, Design Engineering, 2026–27). Author: Noah Hett.
 
-> 🎥 **Presentation video:** [media.noahhh.com/touchpoint/touchpoint.mp4](https://media.noahhh.com/touchpoint/touchpoint.mp4) (≤ 5 min). A short clip of the live locator is also in [`media/demo.mov`](media/demo.mov).
+> 🎥 **Presentation video:** [media.noahhh.com/touchpoint/touchpoint.mp4](https://media.noahhh.com/touchpoint/touchpoint.mp4) (≤ 5 min; [backup copy on GitHub](https://github.com/Noah-Hett/touchpoint/releases/download/data-hw3/touchpoint-final.mp4)). A short clip of the live locator is also in [`media/demo.mov`](media/demo.mov).
 > 📓 **Full evidence:** [`labbook/README.md`](labbook/README.md), the lab book: every test, recording, figure and design decision in order.
 
 ---
