@@ -15,7 +15,7 @@ Supporting code and data for the DESE71003 *Sensing and Internet of Things* cour
 |---|---|
 | **Accuracy** | 96.3 % of free finger taps placed within 20 mm, 13.5 mm RMS, on recording runs the locator had never seen (lab book T45) |
 | **Speed** | 30 ms per tap on the Bela (measured) |
-| **Ground truth** | Tap positions labelled automatically from a phone camera; the camera itself checked to within 2.4–4.9 mm of known points (TC4, CTRL-1) |
+| **Camera labels** | Tap positions labelled automatically from a phone camera; the camera itself checked to within 2.4–4.9 mm of known points (TC4, CTRL-1) |
 | **Calibration data** | 1119 camera-labelled taps from ten 2-minute runs (hardware 3, 8 Dec) |
 | **Wireless** | Wi-Fi UDP delivered 1500/1500 test taps, 3.5 ms median one-way; through the cloud relay 1000/1000, 57 ms median round trip (L1, C1; decisions 36, 51) |
 | **Method choice** | Time-difference-of-arrival (the usual approach) fails on this board (57–125 mm) because bending waves are dispersive and reflect off the edges within about 1 ms. Location template matching works, so it is what runs live (T25, T29, decisions 34, 48) |
@@ -39,7 +39,7 @@ flowchart LR
 1. **Sensing.** Each disc feeds its own op-amp stage (schematic S7). Every component value in it was chosen from a measurement: separate references remove crosstalk, the 1 MΩ bias keeps low frequencies, the output filter cuts noise. See the lab book, §0 and the decisions log (§15).
 2. **Detection.** Band-pass each channel to the tap band, then trigger when the sum of the four channels' noise-normalised levels crosses a threshold.
 3. **Location.** A 30 ms, four-channel window around the tap is compared with every calibration tap that has a similar feature vector (cross-correlations and channel levels). The position is the score-weighted average of the five best matches. A low score is reported as "not sure".
-4. **Ground truth.** Instead of tapping a grid by hand, a phone films the board while the user taps freely. `tools/camlabel` finds the fingertip at the moment of each tap and writes its position in mm. This gives large, honest calibration and test sets.
+4. **Camera labels.** Instead of tapping a grid by hand, a phone films the board while the user taps freely. `tools/camlabel` finds the fingertip at the moment of each tap and writes its position in mm. This gives large, honest calibration and test sets.
 5. **IoT.** The Bela passes each tap (`T,<seq>,<x>,<y>,<score>,<sure>`) to an ESP32-C3. The C3 forwards it over Wi-Fi to a laptop, or to a Cloudflare Worker that relays it to a web page with demo modes (colour picker, home controls, noughts and crosses, drum pad).
 
 ## Repository map
@@ -78,7 +78,7 @@ The lab book is long (about 2,400 lines) because it records everything, includin
 | MCP6004 quad rail-to-rail op-amp | 3.3 V from the Bela; one section per disc (schematic S7) |
 | Resistors, 100 nF / 10 nF capacitors, breadboard, screw terminals | Values in S7 |
 | ESP32-C3 Super Mini | On the BeagleBone's USB-A port |
-| Phone camera | Ground truth only; not needed to use the system |
+| Phone camera | Camera labels only; not needed to use the system |
 | 3D-printed electronics case | Base and two lids, STLs in [`cad/`](cad) |
 
 ## Reproducing the work

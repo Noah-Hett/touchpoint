@@ -552,7 +552,7 @@ The circuit's output RC (10 kΩ, 10 nF) cuts above ≈ 1.6 kHz, so the upper ban
 
 Template score = peak normalised cross-correlation with the best stored tap. Median score: seen 0.994, unseen 0.962. At the chosen threshold the template answer is used for 88% of seen-point taps and 40% of unseen-point taps. The threshold was chosen on these same taps (lowest seen + unseen RMS over 19 quantiles), so the combined row is slightly optimistic.
 
-### T31  Camera ground truth: every locator, calibrated on the grid, tested on free finger taps (RMS / median error (mm) / share within 25 mm)
+### T31  Camera labels: every locator, calibrated on the grid, tested on free finger taps (RMS / median error (mm) / share within 25 mm)
 
 | Method | All (94 taps) | Central 210 mm square (79) | ≤ 10 mm from a grid point (22) | > 15 mm from every grid point (65) |
 |---|---|---|---|---|

@@ -1633,7 +1633,7 @@ def free_tap_test(gm, comb, runs=None, control=False):
         e = np.hypot(*(est - P).T)
         errs[lab] = e
         rows.append([lab, cell(e), cell(e[inner]), cell(e[near]), cell(e[betw])])
-    table("T31  Camera ground truth: every locator, calibrated on the grid, tested on free finger taps "
+    table("T31  Camera labels: every locator, calibrated on the grid, tested on free finger taps "
           "(RMS / median error (mm) / share within 25 mm)",
           ["Method", f"All ({n} taps)", f"Central 210 mm square ({inner.sum()})",
            f"≤ 10 mm from a grid point ({near.sum()})", f"> 15 mm from every grid point ({betw.sum()})"], rows,
@@ -1926,7 +1926,7 @@ def noise_link_checks():
           "controls must agree within 1 dB, or the room changed and the set is repeated.")
 
 
-# Camera ground truth (tools/camlabel): checked on synthetic data, then on validation runs
+# Camera labels (tools/camlabel): checked on synthetic data, then on validation runs
 # ---------------------------------------------------------------------------
 CAM_START, CAM_END = "<!-- camera tables start -->", "<!-- camera tables end -->"
 
@@ -2959,7 +2959,7 @@ if __name__ == "__main__":
         print("\n".join(tables))
         sys.exit()
     if sys.argv[1:2] == ["camera"]:
-        # Camera ground-truth tool only: synthetic check, plus validation runs given as LABELS.csv[:GRID]
+        # Camera labelling tool only: synthetic check, plus validation runs given as LABELS.csv[:GRID]
         camera_synthetic_check()
         for arg in sys.argv[2:]:   # LABELS.csv[:NXxNY:SPACING[:N_FIRST]], e.g. log.csv:6x6:50:32
             parts = arg.split(":")

@@ -1,8 +1,8 @@
-# Camera ground truth for taps and swipes
+# Camera labels for taps and swipes
 
 A phone films the board while the Bela records. Afterwards, on the Mac, `camlabel.py` works out
 where your fingertip was at each piezo event (taps) or along a swipe, in board millimetres, on
-the WAV's clock. These labels are the ground truth for training and testing the locator.
+the WAV's clock. These labels are the reference positions for training and testing the locator.
 
 ## The plan in one paragraph
 
@@ -53,7 +53,7 @@ Keys: `z` undo the last tap (the ring goes back one point); `b` apply the curren
 masks; `+`/`-` microphone sensitivity; `q` quit. The setup is kept in `live.camsetup.json` (delete or rename it
 to start from scratch), and every tap goes to `live-taps-<time>.csv` with its point name (`point` column).
 
-**As ground truth.** If the Bela records at the same time, attach the live labels to the piezo events:
+**As reference positions.** If the Bela records at the same time, attach the live labels to the piezo events:
 ```bash
 python3 tools/camlabel/camlabel.py livelog live-taps-20261207-200000.csv recordings/piezo-20261207-200000.wav
 ```

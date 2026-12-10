@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Camera ground truth for piezo taps and swipes (offline, on the Mac).
+"""Camera labels for piezo taps and swipes (offline, on the Mac).
 
 A phone on a stand films the board at an angle. A bright coloured band of tape sits on the
 tapping fingertip. This tool:
