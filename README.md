@@ -53,6 +53,7 @@ flowchart LR
 | [`cloud/`](cloud) | **Cloudflare Worker** relay and the public board page with demo modes | [`cloud/src/worker.js`](cloud/src/worker.js), [`cloud/public/index.html`](cloud/public/index.html) |
 | [`tools/`](tools) | Code that runs **on a laptop** (Python/C++): camera labelling, locator reference and test tools, wireless-link receiver and tests | [`tools/README.md`](tools/README.md) |
 | [`recordings/`](recordings) | Data: camera tap labels and live-check logs (CSV), camera setups (JSON). Raw WAVs for the evidence set are in the [data-hw3 release](https://github.com/Noah-Hett/touchpoint/releases/tag/data-hw3) | [`recordings/README.md`](recordings/README.md) |
+| [`cad/`](cad) | 3D-printed electronics case: `case-base.stl`, `case-lid-a.stl`, `case-lid-b.stl` (GitHub shows STLs in 3D in the browser) | `case-base.stl` |
 | [`media/`](media) | Short clip of the live locator (the full presentation video is linked at the top) | `demo.mov` |
 | `bela.sh` | Helper that pushes, builds, runs and fetches Bela projects over USB | `./bela.sh` with no arguments prints usage |
 
@@ -78,6 +79,7 @@ The lab book is long (about 2,400 lines) because it records everything, includin
 | Resistors, 100 nF / 10 nF capacitors, breadboard, screw terminals | Values in S7 |
 | ESP32-C3 Super Mini | On the BeagleBone's USB-A port |
 | Phone camera | Ground truth only; not needed to use the system |
+| 3D-printed electronics case | Base and two lids, STLs in [`cad/`](cad) |
 
 ## Reproducing the work
 
